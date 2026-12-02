@@ -17,6 +17,10 @@ A small, dependency-free Python tool that reads log files, applies detection rul
 
 ![Detector output](screenshots/detector-output.png)
 
+## Demo
+
+![Detector output](screenshots/detector-output.png)
+
 ## Detections
 
 | Rule | Behavior | MITRE ATT&CK | Severity |
