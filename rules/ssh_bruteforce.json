@@ -1,0 +1,8 @@
+{
+  "id": "SSH-001",
+  "name": "SSH brute force",
+  "mitre": "T1110 - Brute Force",
+  "threshold": 5,
+  "severity_if_success": "HIGH",
+  "severity_if_no_success": "MEDIUM"
+}
