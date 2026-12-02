@@ -94,5 +94,16 @@ def main():
     print_alerts("Windows (windows_events.log)", detect_windows(win_lines, win_rules))
 
 
+def collect_alerts():
+    with open("sample_logs/auth.log") as f:
+        auth_lines = f.read().splitlines()
+    with open("sample_logs/windows_events.log") as f:
+        win_lines = f.read().splitlines()
+    ssh_rule = load_rule("rules/ssh_bruteforce.json")
+    win_rules = load_rule("rules/windows_rules.json")
+    return (detect_ssh_bruteforce(auth_lines, ssh_rule)
+            + detect_windows(win_lines, win_rules))
+
+
 if __name__ == "__main__":
     main()
