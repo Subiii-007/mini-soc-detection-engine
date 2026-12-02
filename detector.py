@@ -53,18 +53,45 @@ def detect_ssh_bruteforce(lines, rule):
     return alerts
 
 
-def main():
-    log_path = sys.argv[1] if len(sys.argv) > 1 else "sample_logs/auth.log"
-    rule = load_rule("rules/ssh_bruteforce.json")
-    with open(log_path) as f:
-        lines = f.read().splitlines()
+def detect_windows(lines, rules):
+    alerts = []
+    for line in lines:
+        parts = [p.strip() for p in line.split("|")]
+        if len(parts) < 5:
+            continue
+        time, host, event_id, user, details = parts[:5]
+        for rule in rules:
+            if event_id == rule["event_id"] and rule["contains"].lower() in details.lower():
+                alerts.append({
+                    "rule": rule["id"],
+                    "severity": rule["severity"],
+                    "mitre": rule["mitre"],
+                    "ip": host,
+                    "time": time,
+                    "message": "%s (user: %s) - %s" % (rule["name"], user, details),
+                })
+    return alerts
 
-    alerts = detect_ssh_bruteforce(lines, rule)
-    print("Scanned %d log lines, %d alert(s)\n" % (len(lines), len(alerts)))
+
+def print_alerts(title, alerts):
+    print("== %s: %d alert(s) ==\n" % (title, len(alerts)))
     for a in alerts:
         print("[%s] %s | %s" % (a["severity"], a["rule"], a["mitre"]))
-        print("  IP: %s  Time: %s" % (a["ip"], a["time"]))
+        print("  Source: %s  Time: %s" % (a["ip"], a["time"]))
         print("  %s\n" % a["message"])
+
+
+def main():
+    with open("sample_logs/auth.log") as f:
+        auth_lines = f.read().splitlines()
+    with open("sample_logs/windows_events.log") as f:
+        win_lines = f.read().splitlines()
+
+    ssh_rule = load_rule("rules/ssh_bruteforce.json")
+    win_rules = load_rule("rules/windows_rules.json")
+
+    print_alerts("SSH (auth.log)", detect_ssh_bruteforce(auth_lines, ssh_rule))
+    print_alerts("Windows (windows_events.log)", detect_windows(win_lines, win_rules))
 
 
 if __name__ == "__main__":

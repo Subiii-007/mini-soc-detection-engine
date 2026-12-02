@@ -1,0 +1,26 @@
+[
+  {
+    "id": "WIN-001",
+    "name": "User added to Administrators group",
+    "mitre": "T1136.001 - Create Account: Local Account",
+    "severity": "HIGH",
+    "event_id": "4732",
+    "contains": "Administrators"
+  },
+  {
+    "id": "WIN-002",
+    "name": "Encoded PowerShell command",
+    "mitre": "T1059.001 - PowerShell",
+    "severity": "HIGH",
+    "event_id": "4688",
+    "contains": "-enc"
+  },
+  {
+    "id": "WIN-003",
+    "name": "Windows audit log cleared",
+    "mitre": "T1070.001 - Clear Windows Event Logs",
+    "severity": "CRITICAL",
+    "event_id": "1102",
+    "contains": ""
+  }
+]

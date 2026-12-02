@@ -1,0 +1,7 @@
+2026-12-03T09:05:11 | WS-01 | 4624 | alice | Logon type 2 (interactive)
+2026-12-03T09:40:32 | WS-01 | 4688 | alice | Process created: notepad.exe
+2026-12-03T13:12:45 | WS-02 | 4720 | helpdesk | User account created: svc_backup
+2026-12-03T13:13:02 | WS-02 | 4732 | helpdesk | Member added to group Administrators: svc_backup
+2026-12-03T14:01:19 | WS-03 | 4688 | bob | Process created: powershell.exe -NoP -W Hidden -enc SQBFAFgAIAAoAE4AZQB3AC0ATwBiAGoAZQBjAHQA
+2026-12-03T14:30:00 | WS-01 | 4688 | alice | Process created: powershell.exe Get-Date
+2026-12-03T15:20:41 | WS-03 | 1102 | bob | The audit log was cleared
