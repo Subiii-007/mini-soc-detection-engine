@@ -13,6 +13,10 @@ A small, dependency-free Python tool that reads log files, applies detection rul
 - Generates `reports/incident-report.md` automatically
 - Runs unit tests in CI with GitHub Actions
 
+## Demo
+
+![Detector output](screenshots/detector-output.png)
+
 ## Detections
 
 | Rule | Behavior | MITRE ATT&CK | Severity |
